@@ -720,7 +720,9 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
     /* 1ms の無限ループはちらつきになるので、くり返しは 1 回で止める */
