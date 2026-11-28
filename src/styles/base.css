@@ -1,0 +1,25 @@
+/* 共通のクロームは shared/ にある（出どころは C:\claude\shared-ui）。ここはこのゲームの色と外枠。 */
+@import './shared/tokens.css';
+@import './shared/chrome.css';
+
+:root {
+  --hint: #ff9d2e;
+  --star: #f3c55a;
+  --vine: #5fb48c;
+  --vine-soft: #e9f5ee;
+  --petal: #ee6f95;
+  --petal-bud: #f7c3d2;
+  --heart: #ffcf3f;
+  --rock: #b3a69f;
+}
+
+html,
+body {
+  min-height: 100%;
+  overscroll-behavior: none;
+}
+
+.app {
+  max-width: 592px;
+  margin: 0 auto;
+}

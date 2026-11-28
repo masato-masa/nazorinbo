@@ -1,0 +1,275 @@
+/* プレイ画面。ヘッダー・丸ボタン・ツール行・シートは shared/chrome.css が持つ。 */
+
+.game-screen {
+  gap: 4px;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  padding-left: calc(6px + env(safe-area-inset-left));
+  padding-right: calc(6px + env(safe-area-inset-right));
+}
+.game-screen .footer {
+  gap: 24px;
+}
+.board-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+}
+.board-host {
+  position: absolute;
+  inset: 0;
+}
+.board-svg,
+.hero-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* 盤 */
+.plate {
+  fill: #fff;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.cell {
+  fill: var(--surface-2);
+  transition: fill 160ms;
+}
+.cell.on {
+  fill: var(--vine-soft);
+}
+.cell.stone-cell {
+  fill: #ece4dc;
+}
+.cell.nope {
+  animation: nope 360ms ease;
+}
+@keyframes nope {
+  20% {
+    fill: #f6c7c2;
+  }
+}
+.rock {
+  fill: var(--rock);
+  stroke: var(--rock);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+.rock-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.55;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.stone {
+  pointer-events: none;
+}
+
+/* 線 */
+.vine {
+  fill: none;
+  stroke: var(--vine);
+  stroke-width: 36;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.head {
+  fill: #fff;
+  stroke: var(--vine);
+  stroke-width: 8;
+  pointer-events: none;
+  animation: pulse 1.1s ease-in-out infinite alternate;
+}
+.head.hidden {
+  display: none;
+}
+@keyframes pulse {
+  to {
+    stroke-width: 4;
+  }
+}
+.start-ring {
+  fill: #fff;
+  stroke: var(--vine);
+  stroke-width: 7;
+}
+.start-dot {
+  fill: var(--vine);
+}
+.start {
+  pointer-events: none;
+}
+
+/* ゴール（旗） */
+.goal {
+  pointer-events: none;
+}
+.goal-bg {
+  fill: #fff;
+  stroke: #e3d6cd;
+  stroke-width: 4;
+}
+.pole {
+  stroke: var(--title);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.flag {
+  fill: #f2a23c;
+  stroke: #f2a23c;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  transform-origin: -11px -16px;
+}
+.goal.won .flag {
+  animation: wave 0.7s ease-in-out infinite alternate;
+}
+.goal.nope .goal-bg {
+  animation: nope-goal 360ms ease;
+}
+@keyframes nope-goal {
+  20% {
+    fill: #f6c7c2;
+  }
+}
+@keyframes wave {
+  from {
+    transform: skewY(-6deg) scaleX(1);
+  }
+  to {
+    transform: skewY(8deg) scaleX(0.88);
+  }
+}
+
+/* 花 */
+.flower {
+  pointer-events: none;
+}
+.fl-in .petals {
+  fill: var(--petal-bud);
+  stroke: #e68aa6;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: fill 140ms;
+}
+.fl-in .heart {
+  fill: #fff;
+  stroke: #e68aa6;
+  stroke-width: 3;
+}
+.flower.bloom .petals {
+  fill: var(--petal);
+  stroke: #fff;
+  stroke-width: 3;
+}
+.flower.bloom .heart {
+  fill: var(--heart);
+  stroke: #fff;
+}
+.spark {
+  fill: none;
+  stroke: var(--heart);
+  stroke-width: 6;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark 700ms ease-out forwards;
+}
+@keyframes spark {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ヒント */
+.hint-line {
+  fill: none;
+  stroke: var(--hint);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2 26;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.hint-dot {
+  fill: var(--hint);
+  opacity: 0.8;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hint-pop 900ms ease-in-out infinite alternate;
+}
+@keyframes hint-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 0.95;
+  }
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94vw;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.72);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* クリア */
+.message-card {
+  text-align: center;
+}
+.message-title {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--title);
+}
+.message-stars {
+  margin: 2px 0;
+  font-size: 2.2rem;
+  letter-spacing: 6px;
+  animation: bounce 720ms cubic-bezier(0.34, 1.7, 0.5, 1) both;
+}
+@keyframes bounce {
+  from {
+    transform: scale(0.5) translateY(14px);
+    opacity: 0;
+  }
+}
+.message-sub {
+  margin: 2px 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.message-buttons {
+  display: grid;
+  gap: 8px;
+}

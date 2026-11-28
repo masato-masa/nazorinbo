@@ -1,0 +1,14 @@
+{
+  "name": "なぞりんぼ",
+  "short_name": "なぞりんぼ",
+  "start_url": "/nazorinbo/",
+  "scope": "/nazorinbo/",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/nazorinbo/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/nazorinbo/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
