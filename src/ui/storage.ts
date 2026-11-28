@@ -1,7 +1,8 @@
 import { ALL_LEVELS, starsOf } from '../levels.ts';
 
-const KEY = 'nazorinbo:v1';
-const KEY_LINE = 'nazorinbo:line:v1';
+// v2: NZ-2〜4 で面を作り直した（面 ID は同じでも盤が違う）ため、進捗と途中の線は v1 から引き継がない。
+const KEY = 'nazorinbo:v2';
+const KEY_LINE = 'nazorinbo:line:v2';
 type Rec = { stars: 1 | 2 | 3 };
 export interface Saved {
   p: number[];

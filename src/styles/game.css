@@ -42,12 +42,6 @@
   fill: var(--surface-2);
   transition: fill 160ms;
 }
-.cell.on {
-  fill: var(--vine-soft);
-}
-.cell.stone-cell {
-  fill: #ece4dc;
-}
 .cell.nope {
   animation: nope 360ms ease;
 }
@@ -196,16 +190,6 @@
 }
 
 /* ヒント */
-.hint-line {
-  fill: none;
-  stroke: var(--hint);
-  stroke-width: 14;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 2 26;
-  opacity: 0.85;
-  pointer-events: none;
-}
 .hint-dot {
   fill: var(--hint);
   opacity: 0.8;

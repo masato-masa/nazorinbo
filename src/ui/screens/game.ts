@@ -45,7 +45,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         </div>
         <div class="status-bar">
           <span class="stat"><span class="stat-label">のこりの はな</span><span class="stat-num left">${board.nFlowers}</span><span class="stat-label">/ ${board.nFlowers}</span></span>
-          <span class="stat"><span class="stat-label">ヒント</span><span class="stat-num hints">0</span></span>
+          <span class="stat hints-stat" hidden><span class="stat-label">ヒント</span><span class="stat-num hints">0</span></span>
         </div>
       </header>
       <div class="board-wrap">
@@ -92,6 +92,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   const refresh = (): void => {
     q('.left').textContent = String(flowersLeft(board, view.path));
     q('.hints').textContent = String(hints);
+    q('.hints-stat').hidden = hints === 0;
     undoBtn.disabled = undo.length === 0 || cleared;
   };
   const persist = (): void => {
@@ -136,7 +137,6 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     cleared = true;
     const s = deps.store.record(level.id, hints);
     const wait = view.celebrate();
-    sfx.clear();
     later(() => {
       q('.message-stars').innerHTML = stars(s);
       q('.message-sub').textContent = hints ? `ヒント ${hints} かい` : 'ヒントなし!';

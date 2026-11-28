@@ -43,6 +43,15 @@ body {
   /* ダブルタップ拡大と長押しメニューを止める（連打・長押しの操作が途切れないように） */
   touch-action: manipulation;
   -webkit-touch-callout: none;
+  /* 長押しで文字が選択されて拡大ルーペ・コピー窓が出るのを止める（入力欄だけ下で戻す） */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 [hidden] {
@@ -714,6 +723,9 @@ body {
   * {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
+    /* 1ms の無限ループはちらつきになるので、くり返しは 1 回で止める */
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 

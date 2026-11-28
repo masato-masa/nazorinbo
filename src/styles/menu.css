@@ -10,7 +10,6 @@
   margin: 0 auto 14px;
   width: min(62vw, 250px);
   aspect-ratio: 1;
-  filter: drop-shadow(0 4px 14px rgb(115 80 86 / 0.12));
 }
 .hero-vine {
   stroke-dasharray: 1;

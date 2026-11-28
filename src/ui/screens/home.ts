@@ -17,7 +17,7 @@ const heroSvg = (): string => {
     const r = Math.floor(i / 4);
     const col = i % 4;
     const stone = HERO_STONES.some((s) => s[0] === r && s[1] === col);
-    return `<rect class="cell${stone ? ' stone-cell' : ''}" x="${col * 100 + 3}" y="${r * 100 + 3}" width="94" height="94" rx="17" />`;
+    return `<rect class="cell" x="${col * 100 + 3}" y="${r * 100 + 3}" width="94" height="94" rx="17" />`;
   }).join('');
   const stones = HERO_STONES.map(
     (s) =>

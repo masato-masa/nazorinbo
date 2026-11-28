@@ -1,4 +1,5 @@
 // 効果音は WebAudio で合成する（音声ファイルを持たない）。URL に ?mute を付けると鳴らさない。
+import { bloomHz } from './scale.ts';
 import { settings } from './storage.ts';
 
 let ctx: AudioContext | null = null;
@@ -73,14 +74,7 @@ const buzz = (ms: number | number[]): void => {
   }
 };
 
-// 花を通るたび 1 音ずつ上がる（ペンタトニック: ド レ ミ ソ ラ）。通った順がそのままメロディになる。
-const PENTA = [0, 2, 4, 7, 9];
-const noteHz = (k: number): number => {
-  const i = Math.min(k, 14);
-  const semis = PENTA[i % 5]! + 12 * Math.floor(i / 5);
-  return 523.25 * Math.pow(2, semis / 12);
-};
-
+// 花を通るたび 1 音ずつ上がる（音階は scale.ts）。通った順がそのままメロディになる。
 export const sfx = {
   /** 線が 1 マスのびた */
   step(): void {
@@ -88,9 +82,9 @@ export const sfx = {
     tone(300 + Math.random() * 30, 0.05, 'sine', 0.03, 0, 0, 2400);
     buzz(4);
   },
-  /** 花が咲いた。k = 何輪目か（0 から） */
-  bloom(k: number): void {
-    const f = noteHz(k);
+  /** 花が咲いた。k = 何輪目か（0 から）、total = 盤の花の数 */
+  bloom(k: number, total: number): void {
+    const f = bloomHz(k, total);
     tone(f, 0.28, 'triangle', 0.09, 0, 0, 3600);
     tone(f * 2, 0.16, 'sine', 0.025, 0.01);
     buzz(12);

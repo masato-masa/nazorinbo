@@ -127,7 +127,10 @@ export function hintFor(sol: number[], path: number[], k = 3): { keep: number; c
 }
 
 /** 盤上の座標（セル単位、左上が 0,0）→ セル番号。マスの縁（margin 割）に入ったら null（斜めに角を切って隣へ飛ばないように）。 */
-export function cellAt(n: number, x: number, y: number, margin = 0.12): number | null {
+/** 縁の捨て幅。マスが小さい盤（8×8 以上: 375 幅で 42px 以下）は狭くして、指が当たる芯を残す（0.12 → 0.08 で 76% → 84%）。 */
+export const edgeMargin = (n: number): number => (n >= 8 ? 0.08 : 0.12);
+
+export function cellAt(n: number, x: number, y: number, margin = edgeMargin(n)): number | null {
   if (x < 0 || y < 0 || x >= n || y >= n) return null;
   const c = Math.floor(x);
   const r = Math.floor(y);
@@ -138,7 +141,7 @@ export function cellAt(n: number, x: number, y: number, margin = 0.12): number |
 }
 
 /** 線分 (x0,y0)→(x1,y1) が通ったマスを順に（重複なし）返す。 */
-export function cellsAlong(n: number, x0: number, y0: number, x1: number, y1: number, margin = 0.12): number[] {
+export function cellsAlong(n: number, x0: number, y0: number, x1: number, y1: number, margin = edgeMargin(n)): number[] {
   const dist = Math.hypot(x1 - x0, y1 - y0);
   const steps = Math.max(1, Math.ceil(dist / 0.1));
   const out: number[] = [];

@@ -70,7 +70,8 @@ export class BoardView {
   private flowerG = new Map<number, { g: SVGGElement; sp: Spring }>();
   private hintG: SVGGElement;
   private goalG: SVGGElement;
-  private tipSp = new Spring(1, 1, 260, 13);
+  // 線の先: 行き過ぎ 3.6%・90% まで 125ms（臨界減衰比 0.68。以前は 24% 行き過ぎ・0.8 秒揺れていた）
+  private tipSp = new Spring(1, 1, 420, 28);
   private raf = 0;
   private last = 0;
   private dragging = false;
@@ -96,7 +97,7 @@ export class BoardView {
     for (let i = 0; i < n * n; i++) {
       const [r, c] = rc(n, i);
       const stone = !!board.stone[i];
-      const rect = el('rect', { x: c * U + 3, y: r * U + 3, width: U - 6, height: U - 6, rx: 17 }, stone ? 'cell stone-cell' : 'cell');
+      const rect = el('rect', { x: c * U + 3, y: r * U + 3, width: U - 6, height: U - 6, rx: 17 }, 'cell');
       cellLayer.append(rect);
       this.cells.push(rect);
       if (stone) {
@@ -162,8 +163,6 @@ export class BoardView {
 
   private render(): void {
     const p = this.path;
-    const inPath = new Set(p);
-    this.cells.forEach((c, i) => c.classList.toggle('on', inPath.has(i)));
     const pts = p.map((i) => this.center(i));
     let d = '';
     pts.slice(0, -1).forEach(([x, y], k) => (d += `${k ? 'L' : 'M'}${x} ${y}`));
@@ -243,11 +242,7 @@ export class BoardView {
 
   showHint(cells: number[]): void {
     this.clearHint();
-    const from = this.path.length ? [this.path[this.path.length - 1]!] : [];
-    const seq = [...from, ...cells];
-    if (!seq.length) return;
-    const pts = seq.map((i) => this.center(i));
-    if (pts.length > 1) this.hintG.append(el('path', { d: pts.map(([x, y], k) => `${k ? 'L' : 'M'}${x} ${y}`).join('') }, 'hint-line'));
+    if (!cells.length) return;
     cells.forEach((i, k) => {
       const [x, y] = this.center(i);
       const c = el('circle', { cx: x, cy: y, r: 17 - k * 2 }, 'hint-dot');
@@ -259,11 +254,12 @@ export class BoardView {
     this.hintG.replaceChildren();
   }
 
-  /** クリア演出: 通った順に花がもういちど弾み、音階がのぼる。 */
+  /** クリア演出: 通った順に花がもういちど弾み、音階がのぼり、最後に和音。メロディは 1 秒ほどに収める。戻り値 = 結果を出すまでの ms。 */
   celebrate(): number {
     this.won = true;
     this.render();
     const order = this.path.filter((i) => this.board.flower[i]);
+    const gap = Math.max(50, Math.min(95, 900 / Math.max(1, order.length)));
     order.forEach((i, k) => {
       this.later(() => {
         const f = this.flowerG.get(i)!;
@@ -273,10 +269,12 @@ export class BoardView {
         const ring = el('circle', { cx: x, cy: y, r: 22 }, 'spark');
         this.svg.append(ring);
         this.later(() => ring.remove(), 700);
-        sfx.bloom(k);
-      }, 120 + k * 95);
+        sfx.bloom(k, order.length);
+      }, 120 + k * gap);
     });
-    return 120 + order.length * 95 + 500;
+    const end = 120 + order.length * gap + 60;
+    this.later(() => sfx.clear(), end);
+    return end + 420;
   }
 
   private later(fn: () => void, ms: number): void {
@@ -389,7 +387,7 @@ export class BoardView {
     this.tipSp.v = 0;
     if (this.board.flower[cell]) {
       this.paintFlower(cell);
-      sfx.bloom(got);
+      sfx.bloom(got, this.board.nFlowers);
       const f = this.flowerG.get(cell)!;
       f.sp.v += 6;
     } else sfx.step();
