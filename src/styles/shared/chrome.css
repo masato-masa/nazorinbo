@@ -430,7 +430,7 @@ textarea {
   padding: 26px 26px 22px;
   box-shadow: var(--shadow-lg);
   width: min(100%, 420px);
-  max-height: min(80dvh, 620px);
+  max-height: min(calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 620px);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -463,6 +463,30 @@ textarea {
 
 .help-list li::marker {
   color: #c9b0a8;
+}
+
+/* 遊びかたが長くても、シートの外へはみ出さない（SYNC-2・2026-11-29）。
+   シートは max-height を持つ flex の縦並びなので、本文の .help-list が縮んで中でスクロールし、
+   見出しと下の閉じるボタンは縮まず常に見える。min-height:0 が無いと本文が縮めず、シートから溢れる。 */
+.help-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+.sheet > * {
+  flex-shrink: 0;
+}
+.sheet > .help-list,
+.sheet > .sheet-list {
+  flex-shrink: 1;
+}
+@media (max-height: 640px) {
+  .sheet .help-list {
+    font-size: 13px;
+    line-height: 1.55;
+  }
 }
 
 /* シートの中に積む行。設定のトグルも開発者メニューのボタンもこの形。 */
