@@ -723,6 +723,27 @@ textarea {
   font-size: 0.9rem;
 }
 
+/* ---- ステージ選択（にゃんどく型のポップアップ。stage-list.ts が開く。2026-12-05）。
+   行の形は .sheet-row、一覧の並びは .sheet-list をそのまま使う ---- */
+.stage-row {
+  font-size: 15px;
+}
+.stage-row[data-current='true'] {
+  background: #ece4fa;
+  color: #6b57a8;
+  outline: 2px solid var(--accent, #8e78cf);
+  outline-offset: -2px;
+}
+.stage-no {
+  font-variant-numeric: tabular-nums;
+}
+.stage-paw {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  opacity: 0.55;
+}
+
 /* 高さ 600px 以下（iPhone SE 1 世代など 320×568）: ツール行とヘッダー 2 段目を詰めて、盤面に縦を回す。
    押し先は 44px 以上を守る。 */
 @media (max-height: 600px) {
