@@ -2,7 +2,12 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <style data-no-zoom>html{touch-action:pan-x pan-y}</style>
+    <script data-no-zoom>
+      ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()})});
+      document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+    </script>
     <meta name="description" content="一筆書きで、すべての花を通ってゴールへ向かう経路パズル。指でなぞる 40 面、答えはひとつだけ。" />
     <meta name="theme-color" content="#f6f5ef" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
